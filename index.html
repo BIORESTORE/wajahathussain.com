@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wajahat Hussain — AI Systems Architect</title>
+<meta name="description" content="Wajahat (Waji) Hussain builds AI agents for creative teams and business operations. Founder of BrandLoom and BIORESTORE, Stockholm.">
+<meta property="og:title" content="Wajahat Hussain — AI Systems Architect">
+<meta property="og:description" content="I build AI agents for creative teams and business operations. Founder of BrandLoom and BIORESTORE.">
+<meta property="og:url" content="https://wajahathussain.com">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://wajahathussain.com">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f5e57'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-size='28' fill='white'>WH</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf9f6; --surface:#ffffff; --ink:#15171a; --muted:#5d6470;
+    --line:#e6e3dc; --accent:#0f5e57; --accent-ink:#ffffff; --accent-soft:#e3efed;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#111315; --surface:#181b1e; --ink:#eef0f2; --muted:#a2a9b3;
+      --line:#2a2f34; --accent:#5cc2b5; --accent-ink:#0b1413; --accent-soft:#1b2a28; }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+  h2{font-size:clamp(30px,4vw,40px);margin:10px 0 18px}
+  h3{font-size:21px;margin-bottom:8px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .muted{color:var(--muted)}
+  section{padding:88px 0;border-top:1px solid var(--line)}
+  .section-lead{color:var(--muted);max-width:60ch;margin-bottom:40px}
+
+  header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:Fraunces,serif;font-weight:600;font-size:20px;text-decoration:none}
+  .links{display:flex;gap:28px;list-style:none}
+  .links a{text-decoration:none;font-size:15px;color:var(--muted)}
+  .links a:hover{color:var(--ink)}
+  @media (max-width:760px){.links{display:none}}
+
+  .btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-ghost{border:1px solid var(--line);background:var(--surface)}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+
+  .hero{padding-top:96px;padding-bottom:88px;display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(38px,6vw,62px);margin:14px 0 20px}
+  .hero .lead{font-size:20px;color:var(--muted);max-width:40ch;margin-bottom:32px}
+  .portrait{aspect-ratio:4/5;border-radius:28px;background:linear-gradient(150deg,var(--accent-soft),var(--surface));border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+  .portrait span{font-family:Fraunces,serif;font-size:96px;color:var(--accent)}
+  .portrait img{width:100%;height:100%;object-fit:cover}
+  @media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:56px;padding-bottom:64px;gap:36px}.portrait{max-width:280px}}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .stat b{display:block;font-family:Fraunces,serif;font-size:34px;color:var(--accent);line-height:1.1}
+  .stat span{font-size:14px;color:var(--muted)}
+  @media (max-width:640px){.stats{grid-template-columns:1fr}}
+
+  .about{display:grid;grid-template-columns:1fr 1.4fr;gap:56px}
+  .about p+p{margin-top:16px}
+  @media (max-width:760px){.about{grid-template-columns:1fr;gap:8px}}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+  .card p{color:var(--muted);font-size:16px}
+  .card .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+  .card a.more{display:inline-block;margin-top:14px;font-size:15px;font-weight:600;color:var(--accent);text-decoration:none}
+  @media (max-width:860px){.grid,.grid.two{grid-template-columns:1fr}}
+
+  .timeline{list-style:none;border-left:2px solid var(--line);margin-left:6px}
+  .timeline li{position:relative;padding:0 0 30px 28px}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+  .timeline .when{font-size:14px;color:var(--muted)}
+  .timeline h3{font-size:19px;margin:2px 0 4px}
+  .timeline p{color:var(--muted);font-size:16px;max-width:68ch}
+
+  .contact{text-align:center}
+  .contact h2{max-width:20ch;margin:10px auto 16px}
+  .contact p{color:var(--muted);max-width:52ch;margin:0 auto 32px}
+  .contact .btns{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#top">Wajahat Hussain</a>
+    <ul class="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">What I build</a></li>
+      <li><a href="#ventures">Ventures</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">AI Systems Architect · Stockholm</div>
+      <h1>I build AI agents that do the work, not just assist with it.</h1>
+      <p class="lead">I'm Wajahat (Waji) Hussain, founder of BrandLoom and BIORESTORE. I build AI agents for creative teams and business operations, and I test them on real businesses first.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#contact">Work with me</a>
+        <a class="btn btn-ghost" href="#ventures">See my ventures</a>
+      </div>
+    </div>
+    <div class="portrait" aria-hidden="true"><span>WH</span></div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2>From the factory floor to AI agents</h2>
+      </div>
+      <div>
+        <p>I spent more than a decade building products in fashion: sourcing at Next, product management at Azgard9, denim at Levi Strauss &amp; Co., and product innovation at GANT. In 2020 I founded BIORESTORE to make the clothes we already own last longer.</p>
+        <p>For the past two years I've been automating BIORESTORE's design and creative work, with a bigger aim: run the company through AI agents that carry out work, not just help with single tasks. Today about 60% of our operations run on AI.</p>
+        <p>BrandLoom brings that approach to creative work. We're building a creative brain that understands art, design, culture and psychology, and carries someone's intent through to finished copy, graphics, 3D and film.</p>
+        <div class="stats">
+          <div class="stat"><b>~60%</b><span>of BIORESTORE operations run on AI</span></div>
+          <div class="stat"><b>15+ yrs</b><span>in product development, Next to GANT</span></div>
+          <div class="stat"><b>H&amp;M</b><span>Global Change Award recipient</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="eyebrow">What I build</div>
+      <h2>Contract work I take on</h2>
+      <p class="section-lead">I build with TypeScript, PostgreSQL and Supabase, and I use real cases to find where the models fail before anyone relies on them.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Workflows</span>
+          <h3>Agent workflows</h3>
+          <p>Agents that run a whole process, with a person approving the steps that matter. A manager can change who approves a step, and the next run follows that decision.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Accuracy</span>
+          <h3>Reliable answers from your documents</h3>
+          <p>Fixing assistants that give wrong answers from company documents. In Smart Ledger, answers are checked against Swedish accounting sources and unsure bookings go to the owner.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Evaluation</span>
+          <h3>Model testing before you ship</h3>
+          <p>Testing whether a new model is good enough for your use case, on your real cases, so you know where it fails before your customers do.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ventures">
+    <div class="wrap">
+      <div class="eyebrow">Ventures</div>
+      <h2>Companies I run</h2>
+      <p class="section-lead">I actively run both businesses. Each one is a real place to build, test and learn.</p>
+      <div class="grid two">
+        <div class="card">
+          <span class="tag">2025 – now</span>
+          <h3>BrandLoom · Living Systems AB</h3>
+          <p>A creative AI brain that turns intent into finished work across copywriting, graphics, 3D and film, without a person directing every production step. It grew out of two years of automating creative operations at BIORESTORE.</p>
+        </div>
+        <div class="card">
+          <span class="tag">2020 – now</span>
+          <h3>BIORESTORE AB</h3>
+          <p>A deep-tech company with patented enzyme-based textile chemistry that restores garments and removes odour, so clothes last longer. Backed by TTYM (linked to the founders of UNIQLO) and Lindex. H&amp;M Global Change Award, Sting Incubator and Accenture Accelerator.</p>
+          <a class="more" href="https://bio-restore.com" target="_blank" rel="noopener">Visit BIORESTORE →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="eyebrow">Experience</div>
+      <h2>Where I've worked</h2>
+      <ul class="timeline">
+        <li><div class="when">2025 – present</div><h3>Founder · BrandLoom | Living Systems AB</h3><p>Leading vision, product, partnerships and customer development for a creative AI company.</p></li>
+        <li><div class="when">2020 – present</div><h3>Founder &amp; CEO · BIORESTORE AB</h3><p>Took a new class of textile chemistry from lab research through industrial pilots to market. Owned IP, fundraising, supply chain and operations, at about a quarter of the capital this kind of company usually needs.</p></li>
+        <li><div class="when">2017 – 2022</div><h3>Sustainability &amp; Product Innovation Developer · GANT</h3><p>Researched new materials, chemicals and garment systems with circularity in focus, and led technical development across outerwear, shirting, jersey, bottoms and footwear.</p></li>
+        <li><div class="when">2016</div><h3>Sales-Adept Programme, Textiles · IKEA Group</h3><p>Malmö.</p></li>
+        <li><div class="when">2012 – 2014</div><h3>Product Developer · Levi Strauss &amp; Co.</h3><p>Managed the team buying, developing, sourcing and selling the seasonal denim and chino range. Accountable for sales, quality, on-time production and margin.</p></li>
+        <li><div class="when">2011 – 2012</div><h3>Product Manager · Azgard9</h3><p>Led seasonal range development and production for British retailers, and the product-management side of an ERP rollout.</p></li>
+        <li><div class="when">2010 – 2011</div><h3>Sourcing Merchandiser · Next</h3><p>Cut replenishment lead time by 10 days and trim cost by 50%, and improved on-time-in-full delivery by 68%.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="wrap">
+      <div class="eyebrow">Beyond work</div>
+      <h2>Teaching and making</h2>
+      <div class="grid two">
+        <div class="card">
+          <span class="tag">Speaking</span>
+          <h3>Guest lecturer</h3>
+          <p>Lectures on circular economy, sustainability and innovation in fashion and apparel, including at Beckmans College of Design. Topics: value-chain design, material science and innovation management.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Creative</span>
+          <h3>Film-maker and musician</h3>
+          <p>Making films and music since I was 14. Since 2023 all my creative work runs on generative AI, from script and storyboard to image, video, voice, music and edit. That craft is the base of BrandLoom's AI film crew.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h2>Have a workflow that should run itself?</h2>
+      <p>I'm open to contract work: building an agent workflow, fixing unreliable answers from your documents, or testing whether a new model is ready to ship. Send me a message on LinkedIn.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/wajahathussain/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Wajahat Hussain · Stockholm, Sweden</span>
+    <a href="https://www.linkedin.com/in/wajahathussain/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
