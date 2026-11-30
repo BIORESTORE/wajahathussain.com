@@ -3,242 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wajahat Hussain — AI Systems Architect</title>
-<meta name="description" content="Wajahat (Waji) Hussain builds AI agents for creative teams and business operations. Founder of BrandLoom and BIORESTORE, Stockholm.">
-<meta property="og:title" content="Wajahat Hussain — AI Systems Architect">
-<meta property="og:description" content="I build AI agents for creative teams and business operations. Founder of BrandLoom and BIORESTORE.">
+<title>Wajahat Hussain</title>
+<meta name="description" content="Wajahat (Waji) Hussain runs BIORESTORE on AI agents and builds them for other companies. Founder of BrandLoom and BIORESTORE, Stockholm.">
+<meta property="og:title" content="Wajahat Hussain">
+<meta property="og:description" content="I run a company on AI agents. Now I build them for yours.">
 <meta property="og:url" content="https://wajahathussain.com">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#141a33">
 <link rel="canonical" href="https://wajahathussain.com">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f5e57'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-size='28' fill='white'>WH</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23141a33'/><rect y='52' width='64' height='4' fill='%23c8323a'/><text x='50%' y='50%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-style='italic' font-size='34' fill='%23ece6d8'>W</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#faf9f6; --surface:#ffffff; --ink:#15171a; --muted:#5d6470;
-    --line:#e6e3dc; --accent:#0f5e57; --accent-ink:#ffffff; --accent-soft:#e3efed;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#111315; --surface:#181b1e; --ink:#eef0f2; --muted:#a2a9b3;
-      --line:#2a2f34; --accent:#5cc2b5; --accent-ink:#0b1413; --accent-soft:#1b2a28; }
+    --indigo:#141a33;   /* raw denim, page base */
+    --indigo-2:#1d2547; /* lighter panel */
+    --rinse:#2c3768;    /* lines, quiet fills */
+    --ecru:#ece6d8;     /* undyed cotton, text */
+    --fade:#9aa0bb;     /* washed denim, secondary text */
+    --selvedge:#c8323a; /* the red edge thread */
+    --serif:"Bodoni Moda",Didot,Georgia,serif;
+    --sans:"Instrument Sans",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{background:var(--indigo);color:var(--ecru);font:400 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
-  h2{font-size:clamp(30px,4vw,40px);margin:10px 0 18px}
-  h3{font-size:21px;margin-bottom:8px}
-  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-  .muted{color:var(--muted)}
-  section{padding:88px 0;border-top:1px solid var(--line)}
-  .section-lead{color:var(--muted);max-width:60ch;margin-bottom:40px}
+  :focus-visible{outline:2px solid var(--selvedge);outline-offset:4px}
+  .wrap{max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,56px);padding-right:clamp(20px,5vw,56px)}
 
-  header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-family:Fraunces,serif;font-weight:600;font-size:20px;text-decoration:none}
-  .links{display:flex;gap:28px;list-style:none}
-  .links a{text-decoration:none;font-size:15px;color:var(--muted)}
-  .links a:hover{color:var(--ink)}
-  @media (max-width:760px){.links{display:none}}
+  /* film grain over everything */
+  .grain{position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.09;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 1.2s steps(6) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
-  .btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s}
-  .btn:hover{transform:translateY(-1px)}
-  .btn-primary{background:var(--accent);color:var(--accent-ink)}
-  .btn-ghost{border:1px solid var(--line);background:var(--surface)}
+  /* top bar */
+  .bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,56px) 28px;font-size:15px;background:linear-gradient(var(--indigo) 55%,transparent)}
+  .bar .name{font-family:var(--serif);font-style:italic;font-size:20px;text-decoration:none}
+  .bar a.talk{text-decoration:none;border-bottom:1px solid var(--selvedge);padding-bottom:2px}
+
+  /* hero: the opening shot */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,8vh,88px);overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:radial-gradient(60% 55% at 72% 30%,rgba(236,230,216,.13),transparent 70%),
+               radial-gradient(80% 70% at 10% 100%,rgba(44,55,104,.9),transparent 70%),var(--indigo)}
+  .lb{position:absolute;left:0;right:0;height:12vh;background:#05070f;z-index:2;animation:lb 1.6s cubic-bezier(.7,0,.2,1) .2s both}
+  .lb.t{top:0;transform-origin:top}.lb.b{bottom:0;transform-origin:bottom}
+  @keyframes lb{from{transform:scaleY(4.2)}to{transform:scaleY(0)}}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,15.5vw,236px);line-height:.92;letter-spacing:-.045em;margin-left:-.04em}
+  .hero h1 span{display:block}
+  .hero h1 .last{font-style:italic;padding-left:.9em}
+  .hero .line{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:clamp(28px,5vh,48px);flex-wrap:wrap}
+  .hero p{font-size:clamp(19px,2vw,24px);max-width:30ch;line-height:1.4}
+  .reveal{animation:up 1.4s cubic-bezier(.2,.7,.2,1) both}
+  .d1{animation-delay:.9s}.d2{animation-delay:1.15s}.d3{animation-delay:1.5s}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+  .btn{display:inline-block;padding:16px 26px;font-weight:600;font-size:16px;text-decoration:none;background:var(--ecru);color:var(--indigo);border-radius:2px;transition:background .2s,color .2s}
+  .btn:hover{background:var(--selvedge);color:var(--ecru)}
+  .btn.ghost{background:transparent;color:var(--ecru);box-shadow:inset 0 0 0 1px var(--rinse)}
+  .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--ecru);background:transparent}
   .btns{display:flex;gap:12px;flex-wrap:wrap}
 
-  .hero{padding-top:96px;padding-bottom:88px;display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:center}
-  .hero h1{font-size:clamp(38px,6vw,62px);margin:14px 0 20px}
-  .hero .lead{font-size:20px;color:var(--muted);max-width:40ch;margin-bottom:32px}
-  .portrait{aspect-ratio:4/5;border-radius:28px;background:linear-gradient(150deg,var(--accent-soft),var(--surface));border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
-  .portrait span{font-family:Fraunces,serif;font-size:96px;color:var(--accent)}
-  .portrait img{width:100%;height:100%;object-fit:cover}
-  @media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:56px;padding-bottom:64px;gap:36px}.portrait{max-width:280px}}
+  /* the selvedge: a thin red-and-white edge used as the one divider */
+  .selvedge{height:6px;background:linear-gradient(var(--ecru) 0 2px,var(--selvedge) 2px 4px,var(--ecru) 4px 6px);opacity:.9}
 
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-  .stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
-  .stat b{display:block;font-family:Fraunces,serif;font-size:34px;color:var(--accent);line-height:1.1}
-  .stat span{font-size:14px;color:var(--muted)}
-  @media (max-width:640px){.stats{grid-template-columns:1fr}}
+  section{padding-top:clamp(80px,13vh,150px);padding-bottom:clamp(80px,13vh,150px)}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.03em;margin-bottom:clamp(32px,6vh,64px)}
+  .note{color:var(--fade);font-size:17px}
 
-  .about{display:grid;grid-template-columns:1fr 1.4fr;gap:56px}
-  .about p+p{margin-top:16px}
-  @media (max-width:760px){.about{grid-template-columns:1fr;gap:8px}}
+  /* statement */
+  .statement p{font-family:var(--serif);font-size:clamp(30px,4.3vw,60px);line-height:1.14;letter-spacing:-.02em;max-width:22ch}
+  .statement p + p{font-family:var(--sans);font-size:clamp(18px,1.6vw,21px);line-height:1.6;letter-spacing:0;color:var(--fade);max-width:54ch;margin-top:36px;margin-left:auto}
 
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .grid.two{grid-template-columns:repeat(2,1fr)}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
-  .card p{color:var(--muted);font-size:16px}
-  .card .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px;margin-bottom:14px}
-  .card a.more{display:inline-block;margin-top:14px;font-size:15px;font-weight:600;color:var(--accent);text-decoration:none}
-  @media (max-width:860px){.grid,.grid.two{grid-template-columns:1fr}}
+  /* what I build: rows, not cards */
+  .rows{border-top:1px solid var(--rinse)}
+  .row{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding:40px 0;border-bottom:1px solid var(--rinse);align-items:baseline}
+  .row h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,46px);line-height:1.05;letter-spacing:-.02em}
+  .row p{color:var(--fade);max-width:46ch}
+  @media (max-width:760px){.row{grid-template-columns:1fr;gap:12px;padding:30px 0}}
 
-  .timeline{list-style:none;border-left:2px solid var(--line);margin-left:6px}
-  .timeline li{position:relative;padding:0 0 30px 28px}
-  .timeline li::before{content:"";position:absolute;left:-8px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
-  .timeline .when{font-size:14px;color:var(--muted)}
-  .timeline h3{font-size:19px;margin:2px 0 4px}
-  .timeline p{color:var(--muted);font-size:16px;max-width:68ch}
+  /* companies: two tall panels */
+  .cos{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--rinse)}
+  .co{background:var(--indigo-2);padding:clamp(32px,5vw,64px);min-height:560px;display:flex;flex-direction:column}
+  .co .yr{color:var(--fade);font-size:15px}
+  .co h3{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6vw,88px);line-height:.95;letter-spacing:-.03em;margin:18px 0 auto}
+  .co p{margin-top:40px;max-width:40ch}
+  .co ul{list-style:none;margin-top:24px;color:var(--fade);font-size:16px}
+  .co li{padding:10px 0;border-top:1px solid var(--rinse)}
+  .co a{margin-top:28px;align-self:flex-start;text-decoration:none;border-bottom:1px solid var(--selvedge);padding-bottom:2px;font-weight:500}
+  @media (max-width:860px){.cos{grid-template-columns:1fr}.co{min-height:0}.co h3{margin-bottom:0}}
 
-  .contact{text-align:center}
-  .contact h2{max-width:20ch;margin:10px auto 16px}
-  .contact p{color:var(--muted);max-width:52ch;margin:0 auto 32px}
-  .contact .btns{justify-content:center}
+  /* the road here: a real sequence, so it gets years */
+  .road{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--rinse)}
+  .road li{padding:22px 18px 0 0;position:relative}
+  .road li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--ecru)}
+  .road li.now::before{background:var(--selvedge)}
+  .road b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.02em}
+  .road span{display:block;font-size:15px;color:var(--fade);line-height:1.4;margin-top:6px}
+  @media (max-width:960px){.road{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--rinse)}.road li{padding:0 0 26px 26px}.road li::before{top:12px;left:-4px}}
 
-  footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--muted)}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .also{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);margin-top:clamp(64px,10vh,120px)}
+  .also h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:32px;margin-bottom:12px}
+  .also p{color:var(--fade)}
+  @media (max-width:760px){.also{grid-template-columns:1fr}}
+
+  /* closing shot */
+  .end{text-align:left;padding-bottom:clamp(60px,10vh,110px)}
+  .end h2{font-size:clamp(60px,13vw,200px);line-height:.88;letter-spacing:-.045em;margin-bottom:40px}
+  .end h2 em{display:block;padding-left:.8em}
+  .end p{color:var(--fade);max-width:48ch;margin-bottom:36px}
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;padding-bottom:36px;font-size:14px;color:var(--fade);border-top:1px solid var(--rinse)}
+
+  @media (prefers-reduced-motion:reduce){
+    .grain,.lb,.reveal{animation:none}.lb{display:none}
+    html{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
 
-<header>
-  <nav class="wrap" aria-label="Main">
-    <a class="logo" href="#top">Wajahat Hussain</a>
-    <ul class="links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#work">What I build</a></li>
-      <li><a href="#ventures">Ventures</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<header class="bar">
+  <a class="name" href="#top">Waji</a>
+  <a class="talk" href="https://www.linkedin.com/in/wajahathussain/" target="_blank" rel="noopener">Let's talk</a>
 </header>
 
 <main id="top">
-  <div class="wrap hero">
-    <div>
-      <div class="eyebrow">AI Systems Architect · Stockholm</div>
-      <h1>I build AI agents that do the work, not just assist with it.</h1>
-      <p class="lead">I'm Wajahat (Waji) Hussain, founder of BrandLoom and BIORESTORE. I build AI agents for creative teams and business operations, and I test them on real businesses first.</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="#contact">Work with me</a>
-        <a class="btn btn-ghost" href="#ventures">See my ventures</a>
+  <div class="hero">
+    <div class="lb t" aria-hidden="true"></div><div class="lb b" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1 class="reveal d1"><span>Wajahat</span><span class="last">Hussain</span></h1>
+      <div class="line">
+        <p class="reveal d2">I run a company on AI agents. Now I build them for yours.</p>
+        <div class="btns reveal d3">
+          <a class="btn" href="https://www.linkedin.com/in/wajahathussain/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+          <a class="btn ghost" href="#build">See what I build</a>
+        </div>
       </div>
     </div>
-    <div class="portrait" aria-hidden="true"><span>WH</span></div>
   </div>
 
-  <section id="about">
-    <div class="wrap about">
-      <div>
-        <div class="eyebrow">About</div>
-        <h2>From the factory floor to AI agents</h2>
-      </div>
-      <div>
-        <p>I spent more than a decade building products in fashion: sourcing at Next, product management at Azgard9, denim at Levi Strauss &amp; Co., and product innovation at GANT. In 2020 I founded BIORESTORE to make the clothes we already own last longer.</p>
-        <p>For the past two years I've been automating BIORESTORE's design and creative work, with a bigger aim: run the company through AI agents that carry out work, not just help with single tasks. Today about 60% of our operations run on AI.</p>
-        <p>BrandLoom brings that approach to creative work. We're building a creative brain that understands art, design, culture and psychology, and carries someone's intent through to finished copy, graphics, 3D and film.</p>
-        <div class="stats">
-          <div class="stat"><b>~60%</b><span>of BIORESTORE operations run on AI</span></div>
-          <div class="stat"><b>15+ yrs</b><span>in product development, Next to GANT</span></div>
-          <div class="stat"><b>H&amp;M</b><span>Global Change Award recipient</span></div>
+  <div class="selvedge" aria-hidden="true"></div>
+
+  <section class="statement">
+    <div class="wrap">
+      <p>About 60% of BIORESTORE now runs on AI. Not assistants waiting for a prompt. Agents that do the work.</p>
+      <p>I spent twelve years making clothes at Next, Levi's and GANT, then founded a chemistry company to make them last. Running it on AI taught me where models break and how to build around it. That is what I bring to your team.</p>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap">
+      <h2>What I build for you</h2>
+      <div class="rows">
+        <div class="row">
+          <h3>Agents that run a whole process</h3>
+          <p>From request to finished result, with a person approving the steps that matter. Change who approves a step, and the next run follows.</p>
+        </div>
+        <div class="row">
+          <h3>Answers you can trust from your own documents</h3>
+          <p>I fix assistants that make things up. In Smart Ledger, every answer is checked against Swedish accounting sources, and anything unsure goes to the owner.</p>
+        </div>
+        <div class="row">
+          <h3>A straight answer on whether a model is ready</h3>
+          <p>I test new models on your real cases, so you see where they fail before your customers do.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="work">
+  <section style="padding-top:0">
     <div class="wrap">
-      <div class="eyebrow">What I build</div>
-      <h2>Contract work I take on</h2>
-      <p class="section-lead">I build with TypeScript, PostgreSQL and Supabase, and I use real cases to find where the models fail before anyone relies on them.</p>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">Workflows</span>
-          <h3>Agent workflows</h3>
-          <p>Agents that run a whole process, with a person approving the steps that matter. A manager can change who approves a step, and the next run follows that decision.</p>
+      <h2>Two companies, both real test beds</h2>
+    </div>
+    <div class="cos">
+      <article class="co">
+        <span class="yr">Since 2025</span>
+        <h3>Brand&shy;Loom</h3>
+        <p>A creative brain that understands art, design, culture and psychology, and turns an idea into finished copy, graphics, 3D and film.</p>
+        <ul>
+          <li>Built under Living Systems AB, Stockholm</li>
+          <li>An AI film crew grown from my own work as a film-maker</li>
+        </ul>
+      </article>
+      <article class="co">
+        <span class="yr">Since 2020</span>
+        <h3>BIO&shy;RESTORE</h3>
+        <p>Patented enzyme chemistry that restores clothes and removes odour, so people keep what they own for longer.</p>
+        <ul>
+          <li>Backed by TTYM (linked to the founders of UNIQLO) and Lindex</li>
+          <li>H&amp;M Foundation Global Change Award</li>
+        </ul>
+        <a href="https://bio-restore.com" target="_blank" rel="noopener">Visit bio-restore.com</a>
+      </article>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>The road here</h2>
+      <ol class="road">
+        <li><b>2010</b><span>Sourcing at Next</span></li>
+        <li><b>2011</b><span>Product manager, Azgard9</span></li>
+        <li><b>2012</b><span>Denim and chino range, Levi Strauss &amp; Co.</span></li>
+        <li><b>2016</b><span>Textiles, IKEA</span></li>
+        <li><b>2017</b><span>Product innovation, GANT</span></li>
+        <li><b>2020</b><span>Founded BIORESTORE</span></li>
+        <li class="now"><b>2025</b><span>Founded BrandLoom</span></li>
+      </ol>
+      <div class="also">
+        <div>
+          <h3>Behind the camera</h3>
+          <p>I've made films and music since I was fourteen. Since 2023 every part of it, from script and storyboard to voice, music and edit, runs through generative AI.</p>
         </div>
-        <div class="card">
-          <span class="tag">Accuracy</span>
-          <h3>Reliable answers from your documents</h3>
-          <p>Fixing assistants that give wrong answers from company documents. In Smart Ledger, answers are checked against Swedish accounting sources and unsure bookings go to the owner.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Evaluation</span>
-          <h3>Model testing before you ship</h3>
-          <p>Testing whether a new model is good enough for your use case, on your real cases, so you know where it fails before your customers do.</p>
+        <div>
+          <h3>At the lectern</h3>
+          <p>Guest lectures on circular fashion, material science and innovation, including at Beckmans College of Design.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="ventures">
-    <div class="wrap">
-      <div class="eyebrow">Ventures</div>
-      <h2>Companies I run</h2>
-      <p class="section-lead">I actively run both businesses. Each one is a real place to build, test and learn.</p>
-      <div class="grid two">
-        <div class="card">
-          <span class="tag">2025 – now</span>
-          <h3>BrandLoom · Living Systems AB</h3>
-          <p>A creative AI brain that turns intent into finished work across copywriting, graphics, 3D and film, without a person directing every production step. It grew out of two years of automating creative operations at BIORESTORE.</p>
-        </div>
-        <div class="card">
-          <span class="tag">2020 – now</span>
-          <h3>BIORESTORE AB</h3>
-          <p>A deep-tech company with patented enzyme-based textile chemistry that restores garments and removes odour, so clothes last longer. Backed by TTYM (linked to the founders of UNIQLO) and Lindex. H&amp;M Global Change Award, Sting Incubator and Accenture Accelerator.</p>
-          <a class="more" href="https://bio-restore.com" target="_blank" rel="noopener">Visit BIORESTORE →</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="selvedge" aria-hidden="true"></div>
 
-  <section id="experience">
+  <section class="end">
     <div class="wrap">
-      <div class="eyebrow">Experience</div>
-      <h2>Where I've worked</h2>
-      <ul class="timeline">
-        <li><div class="when">2025 – present</div><h3>Founder · BrandLoom | Living Systems AB</h3><p>Leading vision, product, partnerships and customer development for a creative AI company.</p></li>
-        <li><div class="when">2020 – present</div><h3>Founder &amp; CEO · BIORESTORE AB</h3><p>Took a new class of textile chemistry from lab research through industrial pilots to market. Owned IP, fundraising, supply chain and operations, at about a quarter of the capital this kind of company usually needs.</p></li>
-        <li><div class="when">2017 – 2022</div><h3>Sustainability &amp; Product Innovation Developer · GANT</h3><p>Researched new materials, chemicals and garment systems with circularity in focus, and led technical development across outerwear, shirting, jersey, bottoms and footwear.</p></li>
-        <li><div class="when">2016</div><h3>Sales-Adept Programme, Textiles · IKEA Group</h3><p>Malmö.</p></li>
-        <li><div class="when">2012 – 2014</div><h3>Product Developer · Levi Strauss &amp; Co.</h3><p>Managed the team buying, developing, sourcing and selling the seasonal denim and chino range. Accountable for sales, quality, on-time production and margin.</p></li>
-        <li><div class="when">2011 – 2012</div><h3>Product Manager · Azgard9</h3><p>Led seasonal range development and production for British retailers, and the product-management side of an ERP rollout.</p></li>
-        <li><div class="when">2010 – 2011</div><h3>Sourcing Merchandiser · Next</h3><p>Cut replenishment lead time by 10 days and trim cost by 50%, and improved on-time-in-full delivery by 68%.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="more">
-    <div class="wrap">
-      <div class="eyebrow">Beyond work</div>
-      <h2>Teaching and making</h2>
-      <div class="grid two">
-        <div class="card">
-          <span class="tag">Speaking</span>
-          <h3>Guest lecturer</h3>
-          <p>Lectures on circular economy, sustainability and innovation in fashion and apparel, including at Beckmans College of Design. Topics: value-chain design, material science and innovation management.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Creative</span>
-          <h3>Film-maker and musician</h3>
-          <p>Making films and music since I was 14. Since 2023 all my creative work runs on generative AI, from script and storyboard to image, video, voice, music and edit. That craft is the base of BrandLoom's AI film crew.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <div class="eyebrow">Contact</div>
-      <h2>Have a workflow that should run itself?</h2>
-      <p>I'm open to contract work: building an agent workflow, fixing unreliable answers from your documents, or testing whether a new model is ready to ship. Send me a message on LinkedIn.</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/wajahathussain/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-      </div>
+      <h2>Let's build <em>yours.</em></h2>
+      <p>Tell me which process should run itself, or which answers you can't trust yet. I take on a small number of contracts at a time.</p>
+      <a class="btn" href="https://www.linkedin.com/in/wajahathussain/" target="_blank" rel="noopener">Message me on LinkedIn</a>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="y">2026</span> Wajahat Hussain · Stockholm, Sweden</span>
-    <a href="https://www.linkedin.com/in/wajahathussain/" target="_blank" rel="noopener">LinkedIn</a>
-  </div>
+<footer class="wrap">
+  <span>Wajahat Hussain, Stockholm</span>
+  <a href="https://www.linkedin.com/in/wajahathussain/" target="_blank" rel="noopener">LinkedIn</a>
 </footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 </body>
 </html>
