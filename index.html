@@ -138,6 +138,9 @@ body.gl[data-mode="press"] #ticker{display:block}
 @keyframes tick{to{transform:translateX(-50%)}}
 #hint{position:fixed;z-index:4;left:0;right:0;top:14vh;text-align:center;opacity:.5;display:none}
 body.gl[data-mode="press"] #hint{display:block}
+#pressNav{display:none}body.gl[data-mode="press"] #pressNav{display:block;position:fixed;left:var(--pad);bottom:calc(var(--pad) + 64px);z-index:40;max-width:min(560px,calc(100vw - 2 * var(--pad)))}
+#pressNav ul{list-style:none;margin:0;padding:0}#pressNav a{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#pressNav a:focus-visible{position:static;width:auto;height:auto;clip-path:none;white-space:normal;display:block;background:var(--paper);color:#0a090c;padding:12px 16px;text-transform:none;letter-spacing:0;font-size:15px;outline:2px solid var(--accent);outline-offset:2px}
 
 /* loader */
 #loader{position:fixed;inset:0;z-index:20;background:var(--room);display:none;transition:opacity .6s}
@@ -378,6 +381,7 @@ body.gl #plain{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:
 </section>
 
 <div id="hint">Drag to turn. Click a clipping to read it.</div>
+<nav id="pressNav" aria-label="Press articles"><ul id="pressNavList"></ul></nav>
 <div id="ticker" aria-hidden="true"><div id="tickerIn"></div></div>
 <div id="loader"><div id="bar"><i></i></div><span class="l">Loading</span><span class="r" id="pct">0</span></div>
 <dialog id="player" aria-label="Media player"><button id="closePlayer">Close</button><img id="workImg" alt=""><div class="mediaHead"><div class="dim" id="mKind"></div><div class="serif" id="mTitle"></div><p id="mText"></p><span id="mCta"></span></div><iframe title="Zameer, official video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></dialog>
@@ -413,7 +417,7 @@ body.gl #plain{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:
   <p><a href="https://www.linkedin.com/in/wajahathussain/">Contact Waji on LinkedIn</a></p>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 /* ---------- content: the one place every screen reads from ---------- */
 const INK='#0d0b10', CREAM='#fff4e2', YT='jt47cqDPwKQ';
@@ -670,6 +674,7 @@ $('mTalkSub').textContent=$('cSub').textContent;$('mSocials').innerHTML=$('socia
 const contact=$('contact');
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contact"]');if(!a)return;e.preventDefault();contact.showModal()});
 $('closeContact').onclick=()=>contact.close();contact.addEventListener('click',e=>{if(e.target===contact)contact.close()});
+$('pressNavList').innerHTML=PRESS.map(p=>`<li><a href="${p.u}" target="_blank" rel="noopener">${esc(p.o)}: ${esc(p.t)}</a></li>`).join('');
 const tick=PRESS.map(p=>`${esc(p.o)}: ${esc(p.t)}<b>/</b>`).join('')+'H&amp;M Foundation Global Change Award 2022<b>/</b>Sting Incubator<b>/</b>Accenture Accelerator<b>/</b>';
 $('tickerIn').innerHTML=tick+tick;
 
@@ -796,8 +801,8 @@ const posters=WORLDS.map((w,i)=>{const c=cv(800,1200),t=tex(c),g=new THREE.Group
 const strip=new THREE.Group();scene.add(strip);let panels=[],world=null;
 function buildDetail(w){panels.forEach(p=>{strip.remove(p.m);p.m.geometry.dispose();p.m.material.uniforms.map.value.dispose();p.m.material.dispose()});
  world=w;const next=WORLDS[(WORLDS.indexOf(w)+1)%N];
- panels=w.panels.concat([{t:'next',w:next}]).map((p,i)=>{const c=cv(1152,720),t=tex(c);drawPanel(c,p,w,i,null);const m=new THREE.Mesh(new THREE.PlaneGeometry(3.6,2.25),mat(t));m.userData.p=p;strip.add(m);
-  if(p.img)loadImg(p.img).then(img=>{if(img&&world===w){drawPanel(c,p,w,i,img);t.needsUpdate=true}});return {p,m}});
+ panels=w.panels.concat([{t:'next',w:next}]).map((p,i)=>{const c=cv(1152,720),t=tex(c),o={p,img:null};o.draw=()=>{drawPanel(c,p,w,i,o.img);t.needsUpdate=true};drawPanel(c,p,w,i,null);const m=new THREE.Mesh(new THREE.PlaneGeometry(3.6,2.25),mat(t));m.userData.p=p;strip.add(m);o.m=m;
+  if(p.img)loadImg(p.img).then(img=>{if(img&&world===w){o.img=img;o.draw()}});return o});
  $('dMeta').innerHTML=w.meta.map(([k,v])=>`<dt>[${esc(k)}]</dt><dd>${esc(v)}</dd>`).join('');$('dHead').textContent=w.head;$('dBody').textContent=w.body;$('dCta').innerHTML=ctaHtml(w.cta);
  /* a world with a Spotify panel also shows the player on the page itself */
  const au=w.panels.find(p=>p.t==='audio'&&p.spotify);
@@ -926,7 +931,7 @@ function render(now){const t=(now-start)/1000,dt=Math.min(.25,t-last)||.016;last
 let real=0,shown=0;const pct=$('pct'),bar=$('bar').firstElementChild;
 const lt=setInterval(()=>{shown=Math.min(real,shown+3);pct.textContent=shown;bar.style.width=shown+'%';if(shown>=100){clearInterval(lt);$('loader').classList.add('done')}},28);
 const fonts=document.fonts?Promise.race([Promise.all(['130px "Fraunces"','italic 38px "Fraunces"','500 23px Antonio','500 21px "DM Mono"','600 28px "Hanken Grotesk"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,5000))]):Promise.resolve();
-fonts.then(()=>{real=40;posters.forEach(p=>p.redraw(null));clips.forEach(c=>{drawClip(c.c,c.p,c.i);c.t.needsUpdate=true});drawBand();
+fonts.then(()=>{real=40;panels.forEach(o=>o.draw());posters.forEach(p=>p.redraw(null));clips.forEach(c=>{drawClip(c.c,c.p,c.i);c.t.needsUpdate=true});drawBand();
  const withImg=posters.filter(p=>p.w.img);return Promise.all(withImg.map(p=>loadImg(p.w.img).then(img=>{if(img)p.redraw(img)})))})
  .catch(e=>console.error('Poster load failed',e)).then(()=>{real=100});
 $('clock').textContent=fmtClock.format(new Date());
