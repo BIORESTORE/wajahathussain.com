@@ -166,7 +166,7 @@ body.scrolled #reel,body.scrolled #timecode{visibility:hidden}
 #cue i{display:block;width:1px;height:22px;margin:6px auto 0;background:var(--paper);animation:cue 2.4s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 body.gl[data-mode="home"] #cue{display:block}
-#more{display:none;position:relative;z-index:3;margin-top:calc(100vh + var(--run,0px));background:linear-gradient(rgba(10,9,12,0),rgba(10,9,12,.9) 26vh);padding:30vh var(--pad) 0}
+#more{display:none;position:relative;z-index:3;margin-top:calc(100vh + var(--run,0px));background:linear-gradient(rgba(10,9,12,0),rgba(10,9,12,.95) 26vh);padding:30vh var(--pad) 0}
 body.gl[data-mode="home"] #more{display:block}
 body.gl[data-mode="home"]::before,body.gl[data-mode="home"]::after{content:"";position:fixed;left:0;right:0;z-index:4;pointer-events:none;opacity:var(--sp,0)}
 body.gl[data-mode="home"]::before{top:0;height:150px;background:linear-gradient(var(--room) 55%,rgba(10,9,12,0))}
@@ -175,9 +175,10 @@ body.gl[data-mode="home"]::after{bottom:0;height:140px;background:linear-gradien
 #more .lab{opacity:.68;margin-bottom:28px}
 #more .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(32px,5vw,80px);align-items:end}
 #more .about .lab{grid-column:1/-1}
-#more .aboutPic{margin:0;aspect-ratio:3/4;max-height:88vh;overflow:hidden;background:#15131a}
+#more .aboutPic{margin:0;width:100%;max-width:min(420px,60vh);aspect-ratio:3/4;overflow:hidden;background:#15131a}
 #more .aboutPic img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
 #more .aboutTxt{min-width:0;padding-bottom:1vh}
+#more .about:not(:has(.aboutPic)) .aboutTxt{grid-column:1/-1}
 #more .about .intro{font-size:clamp(34px,3.6vw,64px);line-height:1.04}
 #more .intro{font-size:var(--fs-xl);line-height:1.02;max-width:17em;text-wrap:balance}
 #more .intro+p{margin-top:28px;max-width:52ch;text-transform:none;font-size:var(--fs-bl);line-height:1.65;opacity:.85}
@@ -310,7 +311,7 @@ body.gl[data-mode="home"]::after{bottom:0;height:140px;background:linear-gradien
 body.gl #plain{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
 
 @media (max-width:760px){
-#more .about{grid-template-columns:minmax(0,1fr)}#more .aboutPic{max-height:none;margin-bottom:36px}
+#more .about{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 28px;align-items:start}#more .aboutPic{max-width:min(100%,52vh)}#more .about .intro{font-size:clamp(26px,4.4vw,34px)}#more .intro+p{margin-top:18px}
  #ticks{bottom:calc(var(--pad) + 54px)}
   #tl .tc,#br .reel{display:none}
   #tr a,#bl button,#br a{min-height:44px;display:inline-flex;align-items:center}
@@ -327,8 +328,13 @@ body.gl #plain{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:
   .lanes{--lw:0px}
   .lanes .axis span:not(.five){display:none}
   .lanes .lane{grid-template-columns:1fr}
-  .lanes .lname{padding:14px 0 0}
-  .lanes .ev{height:auto;padding:8px 0 24px}
+  .lanes .lname{padding:18px 0 2px;font-size:12px;letter-spacing:.08em;opacity:.6}
+  .lanes .trk{background:none;padding:0 0 10px}
+  .lanes .ev{height:auto;padding:10px 0 20px}
+  .lanes .ev::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:rgba(239,233,220,.14)}
+  .lanes .bar{bottom:7px;height:5px;z-index:1}
+  .lanes .ev.pt .bar{width:9px;height:9px;bottom:5px;margin-left:-4px;box-shadow:none}
+  .lanes .lbl b{display:block;margin:0 0 2px;font-size:12px;letter-spacing:.06em}
   .lanes .lbl,.lanes .ev.r .lbl{position:static;display:block;max-width:none;white-space:normal;text-align:left}
   .vt,.vt .br{grid-template-columns:1fr;gap:18px}
   .vt svg{display:none}
@@ -354,6 +360,8 @@ body.gl #plain{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:
   #profile{padding-top:19vh}
   #profile .cols{grid-template-columns:1fr 1fr}
 }
+@media (max-width:520px){#more .about{grid-template-columns:minmax(0,1fr)}#more .aboutPic{max-width:min(100%,300px,55vh);margin-bottom:28px}#more .about .intro{font-size:clamp(28px,8vw,36px)}}
+
 @media (prefers-reduced-motion:reduce){#ticker div{animation:none;white-space:normal}#ticker{white-space:normal;text-align:center;padding:0 var(--pad)}}
 </style>
 </head>
