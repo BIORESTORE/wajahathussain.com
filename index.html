@@ -269,11 +269,18 @@ body.gl[data-mode="home"]::after{bottom:0;height:140px;background:linear-gradien
 #more .tile .cap .serif{font-size:var(--fs-m);line-height:1}
 #more .tile .cap span+span{font-size:var(--fs-s);opacity:.85;text-transform:uppercase;letter-spacing:.06em}
 #more .tile .cap .note{text-transform:none;letter-spacing:0;font-size:var(--fs-s);opacity:.9;max-width:46ch}
+#more #mVs{margin-bottom:56px}
+#more .vsTxt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:end;margin-bottom:22px}
+#more .vsTxt .serif{font-size:var(--fs-xl);line-height:1;margin:0}
+#more .vsTxt p+p{margin:0;max-width:52ch;opacity:.85;text-transform:none;letter-spacing:0;font-size:var(--fs-bl);line-height:1.5}
+#more .vsRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#more .vsRow .tile{grid-column:auto;aspect-ratio:16/10}
+#more .vsTag{position:absolute;left:20px;top:20px;padding:6px 12px;background:var(--paper);color:#0d0b10;font-size:var(--fs-s);text-transform:uppercase;letter-spacing:.08em}
 #more .aiy{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;margin-bottom:48px}
 #more .aiy[hidden]{display:none}
 #more .aiy .aiyr{font-size:var(--fs-l);line-height:1}
 #more .aiy .tile{grid-column:span 6}
-@media (max-width:760px){#more .aiy{grid-template-columns:minmax(0,1fr);gap:10px}#more .aiy .tile{grid-column:1/-1}}
+@media (max-width:760px){#more .vsTxt,#more .vsRow{grid-template-columns:minmax(0,1fr)}#more .aiy{grid-template-columns:minmax(0,1fr);gap:10px}#more .aiy .tile{grid-column:1/-1}}
 #more .tile .play{position:absolute;right:20px;top:20px;width:62px;height:62px;border-radius:50%;background:var(--c);transition:transform .3s}
 #more .tile.type .play{background:#0d0b10;top:auto;bottom:18px}
 #more .tile .play::after{content:"";position:absolute;left:25px;top:19px;border-left:17px solid #0d0b10;border-top:12px solid transparent;border-bottom:12px solid transparent}
@@ -477,7 +484,7 @@ body.gl #plain{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:
     <div class="tl"><div class="pre"><span class="serif">12 years</span><span>of product development for GANT, IKEA, Levi’s and Next</span></div><div class="lanes wait" id="mTl"></div></div></section>
   <section aria-labelledby="mTree"><div class="lab" id="mTree">[The ventures]</div><div class="vt wait" id="mVt"></div></section>
   <section aria-labelledby="mBa" id="baSec"><div class="lab" id="mBa">[What BIORESTORE does]</div><div class="baw"><div class="ba" id="ba"></div><div id="baText"></div></div></section>
-  <section aria-labelledby="mAi" id="aiSec"><div class="lab" id="mAi"></div><div class="galf" id="mAiF" role="group" aria-label="Show AI work by type"></div><div id="mAiList"></div></section>
+  <section aria-labelledby="mAi" id="aiSec"><div class="lab" id="mAi"></div><div id="mVs"></div><div class="galf" id="mAiF" role="group" aria-label="Show AI work by type"></div><div id="mAiList"></div></section>
   <section aria-labelledby="mGal" id="galSec"><div class="lab" id="mGal">[Selected work]</div><div class="galf" id="mGalF" role="group" aria-label="Show work by type"></div><div class="gal" id="mGallery"></div></section>
   <section aria-labelledby="mWork"><div class="lab" id="mWork">[The work]</div><div class="rows" id="mRows"></div></section>
   <section aria-labelledby="mRec"><div class="lab" id="mRec">[Recognition]</div>
@@ -598,11 +605,15 @@ const WORLDS=[
   bill:'Directed by Waji Hussain    Generative AI film-maker since 2023    Short films    Music videos',
   meta:[['Role','Director, GenAI creator'],['Since','2023']],
   head:'Creative AI, 2023 to now.',
-  body:'Short films and music videos made with generative AI, oldest first, so you can see how the tools and the work have grown.',
+  body:'Short films and music videos made with generative AI, oldest first. The early work shows the artifacts of immature tools; the new work is clean.',
   emptyBody:'AI films and music videos are added here as they come in.',
   cta:[['Ask for the reel','#press']],
   /* fromWork: panels come from WORK (w:'film'), oldest first. timeline: shown in its own year-by-year section, not in [Selected work] */
   fromWork:true,timeline:true,
+  /* then and now: two pieces (by title in WORK) shown side by side at the top of the section */
+  compare:{head:'Then and now.',text:'In early 2024 AI video was immature, with artifacts in almost every shot. Today the same kind of work comes out clean. Play both and see the difference.',
+   items:[{title:'Mars: The Red Planet',label:'Then, 2024',note:'Early tools. Visible artifacts.',img:'https://i.ytimg.com/vi/nFT1gDpYqOo/maxres1.jpg'},
+          {title:'Tere Ishq Mai Vaari',label:'Now, 2026',note:'Today’s tools. Clean, film-like shots.'}]},
   panels:[]},
  {id:'honours',name:'Honours',title:['Honours'],sub:'Global Change Award',year:'2022',color:'#ffc400',c2:'#0d0b10',ink:INK,motif:'burst',
   line:'H&M Foundation Global Change Award, 2022.',disc:'Awards / Programmes',
@@ -760,6 +771,9 @@ function makeFilter(box,bar,lead){const tiles=()=>[...box.querySelectorAll('.til
 /* a world with timeline:true gets its own section: pieces grouped by year, oldest first, filtered by type */
 {const w=WORLDS.find(v=>v.timeline),items=w?WORK.map((g,i)=>[g,i]).filter(([g])=>g.w===w.id).sort(([a],[b])=>byDate(a,b)):[];
  if(!items.length)$('aiSec').remove();else{$('mAi').textContent=`[${w.name}, ${w.year}]`;
+  const vs=(w.compare&&w.compare.items||[]).map(c=>[c,WORK.findIndex(g=>g.w===w.id&&g.title===c.title)]).filter(([,i])=>i>=0);
+  if(vs.length===2)$('mVs').innerHTML=`<div class="vsTxt"><p class="serif">${esc(w.compare.head)}</p><p>${esc(w.compare.text)}</p></div><div class="vsRow">${vs.map(([c,i])=>{const g=WORK[i],img=c.img||g.img;
+   return `<button class="tile${img?'':' type'}" data-work="${i}" style="--c:${w.color}" aria-label="Play ${esc(g.title)}, ${esc(c.label)}">${img?`<img src="${img}" alt="" loading="lazy">`:''}<span class="vsTag">${esc(c.label)}</span><i class="play" aria-hidden="true"></i><span class="cap"><span class="serif">${esc(g.title)}</span><span>${esc(c.note)}</span></span></button>`}).join('')}</div>`;else $('mVs').remove();
   const years=[...new Set(items.map(([g])=>yearOf(g)||'Undated'))];
   $('mAiList').innerHTML=years.map(y=>`<div class="aiy" data-group><div class="serif aiyr">${esc(y)}</div><div class="gal">${items.filter(([g])=>(yearOf(g)||'Undated')===y).map(([g,i])=>tileHtml(g,i,g=>g.type||'Other')).join('')}</div></div>`).join('');
   makeFilter($('mAiList'),$('mAiF'),false)}}
