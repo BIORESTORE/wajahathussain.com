@@ -268,6 +268,19 @@ body.gl[data-mode="home"]::after{bottom:0;height:140px;background:linear-gradien
 #more .tile.type .cap .serif{display:none}
 #more .tile .cap .serif{font-size:var(--fs-m);line-height:1}
 #more .tile .cap span+span{font-size:var(--fs-s);opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+#more .tile .cap .note{text-transform:none;letter-spacing:0;font-size:var(--fs-s);opacity:.9;max-width:46ch}
+#more #mVs{margin-bottom:56px}
+#more .vsTxt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:end;margin-bottom:22px}
+#more .vsTxt .serif{font-size:var(--fs-xl);line-height:1;margin:0}
+#more .vsTxt p+p{margin:0;max-width:52ch;opacity:.85;text-transform:none;letter-spacing:0;font-size:var(--fs-bl);line-height:1.5}
+#more .vsRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#more .vsRow .tile{grid-column:auto;aspect-ratio:16/10}
+#more .vsTag{position:absolute;left:20px;top:20px;padding:6px 12px;background:var(--paper);color:#0d0b10;font-size:var(--fs-s);text-transform:uppercase;letter-spacing:.08em}
+#more .aiy{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;margin-bottom:48px}
+#more .aiy[hidden]{display:none}
+#more .aiy .aiyr{font-size:var(--fs-l);line-height:1}
+#more .aiy .tile{grid-column:span 6}
+@media (max-width:760px){#more .vsTxt,#more .vsRow{grid-template-columns:minmax(0,1fr)}#more .aiy{grid-template-columns:minmax(0,1fr);gap:10px}#more .aiy .tile{grid-column:1/-1}}
 #more .tile .play{position:absolute;right:20px;top:20px;width:62px;height:62px;border-radius:50%;background:var(--c);transition:transform .3s}
 #more .tile.type .play{background:#0d0b10;top:auto;bottom:18px}
 #more .tile .play::after{content:"";position:absolute;left:25px;top:19px;border-left:17px solid #0d0b10;border-top:12px solid transparent;border-bottom:12px solid transparent}
@@ -471,6 +484,7 @@ body.gl #plain{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:
     <div class="tl"><div class="pre"><span class="serif">12 years</span><span>of product development for GANT, IKEA, Levi’s and Next</span></div><div class="lanes wait" id="mTl"></div></div></section>
   <section aria-labelledby="mTree"><div class="lab" id="mTree">[The ventures]</div><div class="vt wait" id="mVt"></div></section>
   <section aria-labelledby="mBa" id="baSec"><div class="lab" id="mBa">[What BIORESTORE does]</div><div class="baw"><div class="ba" id="ba"></div><div id="baText"></div></div></section>
+  <section aria-labelledby="mAi" id="aiSec"><div class="lab" id="mAi"></div><div id="mVs"></div><div class="galf" id="mAiF" role="group" aria-label="Show AI work by type"></div><div id="mAiList"></div></section>
   <section aria-labelledby="mGal" id="galSec"><div class="lab" id="mGal">[Selected work]</div><div class="galf" id="mGalF" role="group" aria-label="Show work by type"></div><div class="gal" id="mGallery"></div></section>
   <section aria-labelledby="mWork"><div class="lab" id="mWork">[The work]</div><div class="rows" id="mRows"></div></section>
   <section aria-labelledby="mRec"><div class="lab" id="mRec">[Recognition]</div>
@@ -541,7 +555,13 @@ const TREE={root:'Waji',sub:'Wajahat Hussain',branches:[
 const WORK=[
  {kind:'video',watch:'https://www.youtube.com/watch?v='+YT,embed:'https://www.youtube-nocookie.com/embed/'+YT+'?autoplay=1&rel=0',img:still('maxresdefault'),zoom:1.36,title:'Zameer',type:'Music video',year:'',role:'Song, vocals, video',w:'zameer'},
  {kind:'video',watch:'https://www.dailymotion.com/video/x1vjh3a',embed:'https://www.dailymotion.com/embed/video/x1vjh3a?autoplay=1',title:'Thaam Kay',type:'Music video',year:'',role:'Song and vocals',w:'zameer'},
- {kind:'audio',spotify:'album/33ngAyk1BaGDVnZmqINMWS',title:'Zameer',type:'Album on Spotify',year:'',role:'Songs and vocals',w:'zameer'}
+ {kind:'audio',spotify:'album/33ngAyk1BaGDVnZmqINMWS',title:'Zameer',type:'Album on Spotify',year:'',role:'Songs and vocals',w:'zameer'},
+ /* Creative AI: date YYYY-MM sets the order; type names the filter; note is the one line under the tile.
+    No embed = the host blocks players, so the piece opens a card that links out. */
+ {kind:'video',date:'2024-01',watch:'https://www.youtube.com/watch?v=nFT1gDpYqOo',embed:'https://www.youtube-nocookie.com/embed/nFT1gDpYqOo?autoplay=1&rel=0',img:'https://i.ytimg.com/vi/nFT1gDpYqOo/maxresdefault.jpg',title:'Mars: The Red Planet',type:'Short film',role:'',note:'Voices made with ElevenLabs, when AI film tools were still immature.',w:'film'},
+ {kind:'video',date:'2025-08',watch:'https://www.youtube.com/watch?v=70D-tbSY2Ic',embed:'https://www.youtube-nocookie.com/embed/70D-tbSY2Ic?autoplay=1&rel=0',img:'https://i.ytimg.com/vi/70D-tbSY2Ic/maxresdefault.jpg',title:'Doob Doob Jaon',type:'Music video',role:'',w:'film'},
+ {kind:'video',date:'2026-08',watch:'https://www.youtube.com/watch?v=N7iXNIWUPv8',embed:'https://www.youtube-nocookie.com/embed/N7iXNIWUPv8?autoplay=1&rel=0',img:'https://i.ytimg.com/vi/N7iXNIWUPv8/maxresdefault.jpg',title:'In Galliyon May',type:'Music video',role:'',w:'film'},
+ {kind:'video',date:'2026-10',watch:'https://www.veed.io/view/9fb88888-178e-4c10-a689-e2a13029c204',embed:'',img:'ai/tere-ishq-mai-vaari.jpg',title:'Tere Ishq Mai Vaari',type:'Music video',role:'',w:'film'}
 ];
 /* before/after: one garment, before and after a BIORESTORE wash. Empty images = a drawn illustration, labelled as one. */
 const BEFORE_AFTER={w:'biorestore',before:'',after:'',alt:'The same knitted garment before and after a BIORESTORE wash',
@@ -580,14 +600,21 @@ const WORLDS=[
   body:'“Zameer” came out in 2011 and “Thaam Kay” in 2014. The album Zameer is on Spotify. Press play on a frame to watch or listen here.',
   cta:[['Listen on Spotify','spotify'],['Watch on YouTube','youtube'],['Watch Thaam Kay','thaamkay']],
   panels:[{t:'video',img:'maxresdefault',small:'Play Zameer'},{t:'audio',spotify:'album/33ngAyk1BaGDVnZmqINMWS',title:'Zameer',small:'Album on Spotify / Songs and vocals'},{t:'image',img:'maxres1',small:'Zameer, still'},{t:'image',img:'maxres2',small:'Zameer, still'},{t:'image',img:'maxres3',small:'Zameer, still'}]},
- {id:'film',name:'Film',title:['Film'],sub:'Short films',cat:'Film',year:'2023 to now',color:'#e5122b',c2:'#fff4e2',ink:CREAM,motif:'lens',
-  line:'Short films since 2023.',disc:'Film / GenAI / Direction',
-  bill:'Directed by Waji Hussain    Film-maker and generative AI creator since 2023',
-  meta:[['Role','Film-maker, GenAI creator'],['Since','2023']],
-  head:'Shot on camera, finished with generative AI.',
-  body:'Short films since 2023.',
+ {id:'film',name:'Creative AI',title:['Creative','AI'],sub:'Films and music videos',cat:'Creative AI',year:'2023 to now',color:'#e5122b',c2:'#fff4e2',ink:CREAM,motif:'lens',
+  line:'AI films and music videos since 2023.',disc:'Film / Music video / GenAI',
+  bill:'Directed by Waji Hussain    Generative AI film-maker since 2023    Short films    Music videos',
+  meta:[['Role','Director, GenAI creator'],['Since','2023']],
+  head:'Creative AI, 2023 to now.',
+  body:'Short films and music videos made with generative AI, newest first. The early work shows the artifacts of immature tools; the new work is clean.',
+  emptyBody:'AI films and music videos are added here as they come in.',
   cta:[['Ask for the reel','#press']],
-  panels:[{t:'fact',big:'2023',small:'Film-maker and generative AI creator since'},{t:'video',img:'maxresdefault',small:'Play Zameer, the music video'}]},
+  /* fromWork: panels come from WORK (w:'film'); order 'newest' puts the latest first. timeline: shown in its own year-by-year section, not in [Selected work] */
+  fromWork:true,timeline:true,order:'newest',
+  /* now and then: two pieces (by title in WORK) shown side by side at the top of the section */
+  compare:{head:'Now and then.',text:'In early 2024 AI video was immature, with artifacts in almost every shot. Today the same kind of work comes out clean. Play both and see the difference.',
+   items:[{title:'Tere Ishq Mai Vaari',label:'Now, 2026',note:'Today’s tools. Clean, film-like shots.'},
+          {title:'Mars: The Red Planet',label:'Then, 2024',note:'Early tools. Visible artifacts.',img:'https://i.ytimg.com/vi/nFT1gDpYqOo/maxres1.jpg'}]},
+  panels:[]},
  {id:'honours',name:'Honours',title:['Honours'],sub:'Global Change Award',year:'2022',color:'#ffc400',c2:'#0d0b10',ink:INK,motif:'burst',
   line:'H&M Foundation Global Change Award, 2022.',disc:'Awards / Programmes',
   bill:'H&M Foundation Global Change Award 2022    Sting Incubator    Accenture Accelerator    The Index Project nominee',
@@ -651,11 +678,14 @@ const ctaHtml=list=>list.map(([l,k])=>[l,href(k)]).filter(([,h])=>h).map(([l,h],
 /* panels whose media is not set yet are left out */
 const ready=p=>p.t!=='audio'||!!p.spotify;
 /* a world with fromWork takes its panels from WORK, so one list feeds the page and the tiles */
-for(const w of WORLDS)if(w.fromWork){const ps=WORK.filter(g=>g.w===w.id).map(g=>({t:'work',img:g.img,title:g.title,client:g.type,year:g.year,role:g.role,text:g.text,href:g.href}));
+const byDate=(a,b)=>(a.date||'').localeCompare(b.date||'');
+/* a world's order: 'newest' = latest piece first; anything else = oldest first */
+const sortFor=w=>w.order==='newest'?(a,b)=>byDate(b,a):byDate;
+for(const w of WORLDS)if(w.fromWork){const ps=WORK.filter(g=>g.w===w.id).sort(sortFor(w)).map(g=>({t:'work',wi:WORK.indexOf(g),video:g.kind==='video',img:g.img,title:g.title,client:g.type,year:(g.year||(g.date||'').slice(0,4)),role:g.role,text:g.note||g.text,href:g.href,watch:g.watch}));
  w.panels=ps.length?ps:[{t:'fact',big:w.name,small:w.emptyBody}];if(!ps.length){w.body=w.emptyBody;w.head=w.emptyHead||w.head}}
 for(const w of WORLDS)w.panels=w.panels.filter(ready);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('plainList').innerHTML=WORLDS.map(w=>`<h2><a href="#/${w.id}">${esc(w.name)}</a></h2><p>${esc(w.body)}</p><ul>${w.panels.filter(p=>p.big||p.value).map(p=>`<li>${esc(p.big||p.value+'%')}: ${esc(p.small)}</li>`).join('')}</ul>`).join('')
+$('plainList').innerHTML=WORLDS.map(w=>`<h2><a href="#/${w.id}">${esc(w.name)}</a></h2><p>${esc(w.body)}</p><ul>${w.panels.filter(p=>p.big||p.value).map(p=>`<li>${esc(p.big||p.value+'%')}: ${esc(p.small)}</li>`).join('')}${w.panels.map(p=>[p,p.t==='work'?(p.watch||href(p.href)):'']).filter(([,u])=>u).map(([p,u])=>`<li><a href="${u}">${esc(p.title)}</a>${p.year?`, ${esc(p.year)}`:''}${p.text?`. ${esc(p.text)}`:''}</li>`).join('')}</ul>`).join('')
  +`<h2>Press</h2><ul>${PRESS.map(p=>`<li><a href="${p.u}">${esc(p.o)}: ${esc(p.t)}</a></li>`).join('')}</ul>`;
 $('cols').innerHTML=PROFILE.map(([h,rows])=>`<div><h3>[${h}]</h3><ul>${rows.map(([a,b,u])=>`<li>${u?`<a href="${u}" target="_blank" rel="noopener">${esc(a)}</a>`:esc(a)}${b?` <span>${esc(b)}</span>`:''}</li>`).join('')}</ul></div>`).join('');
 
@@ -725,17 +755,30 @@ $('mRows').innerHTML=WORLDS.map(w=>`<a class="row" href="#/${w.id}" style="--c:$
  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/1600);set((50+Math.sin(k*Math.PI*2)*18).toFixed(1));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.6});io.observe(ba)}
 
-$('mGallery').innerHTML=WORK.map((g,i)=>{const w=WORLDS.find(v=>v.id===g.w)||WORLDS[0];
- return `<button class="tile${g.img?'':' type'}" data-work="${i}" data-cat="${esc(w.cat||w.name)}" style="--c:${w.color}" aria-label="${g.kind==='video'?'Play':g.kind==='audio'?'Listen to':'Open'} ${esc(g.title)}${g.kind==='audio'?' on Spotify':''}">${g.img?`<img src="${g.img}" alt="" loading="lazy" style="--z:${g.zoom||1.06}">`:`<span class="serif big">${esc(g.title)}</span>`}${g.kind==='video'||g.kind==='audio'?'<i class="play" aria-hidden="true"></i>':''}<span class="cap"><span class="serif">${esc(g.title)}</span><span>${esc([g.type,g.role,g.year].filter(Boolean).join(' / '))}</span></span></button>`}).join('');
-/* filters: one button per category that has work; hidden when there is only one */
-function galFilter(cat){const ts=[...document.querySelectorAll('#mGallery .tile')];let n=0;
- ts.forEach(t=>{const on=!cat||t.dataset.cat===cat;t.hidden=!on;t.classList.toggle('lead',on&&n===0);t.classList.toggle('second',on&&n===1);if(on)n++});
- document.querySelectorAll('#mGalF button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===(cat||''))))}
-{const cats=[...new Set([...document.querySelectorAll('#mGallery .tile')].map(t=>t.dataset.cat))];
- $('mGalF').innerHTML=cats.length>1?[['All',''],...cats.map(c=>[c,c])].map(([l,f])=>`<button type="button" data-f="${esc(f)}">${esc(l)}</button>`).join(''):'';
- if(cats.length<2)$('mGalF').remove();else $('mGalF').addEventListener('click',e=>{const b=e.target.closest('button');if(b)galFilter(b.dataset.f)});
- galFilter('')}
-if(!WORK.length)$('galSec').remove();
+/* one tile renderer and one filter for every grid of WORK pieces; data-work is the index into the full WORK list */
+const yearOf=g=>g.year||(g.date||'').slice(0,4);
+function tileHtml(g,i,key){const w=WORLDS.find(v=>v.id===g.w)||WORLDS[0];
+ return `<button class="tile${g.img?'':' type'}" data-work="${i}" data-cat="${esc(key(g,w))}" style="--c:${w.color}" aria-label="${g.kind==='video'?'Play':g.kind==='audio'?'Listen to':'Open'} ${esc(g.title)}${g.kind==='audio'?' on Spotify':''}">${g.img?`<img src="${g.img}" alt="" loading="lazy" style="--z:${g.zoom||1.06}">`:`<span class="serif big">${esc(g.title)}</span>`}${g.kind==='video'||g.kind==='audio'?'<i class="play" aria-hidden="true"></i>':''}<span class="cap"><span class="serif">${esc(g.title)}</span><span>${esc([g.type,g.role,yearOf(g)].filter(Boolean).join(' / '))}</span>${g.note?`<span class="note">${esc(g.note)}</span>`:''}</span></button>`}
+/* filters: one button per category that has work; hidden when there is only one. lead marks the first tile when asked */
+function makeFilter(box,bar,lead){const tiles=()=>[...box.querySelectorAll('.tile')];
+ const apply=cat=>{let n=0;tiles().forEach(t=>{const on=!cat||t.dataset.cat===cat;t.hidden=!on;if(lead){t.classList.toggle('lead',on&&n===0);t.classList.toggle('second',on&&n===1)}if(on)n++});
+  box.querySelectorAll('[data-group]').forEach(gr=>{gr.hidden=!gr.querySelector('.tile:not([hidden])')});
+  bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===(cat||''))))};
+ const cats=[...new Set(tiles().map(t=>t.dataset.cat))];
+ if(cats.length<2)bar.remove();else{bar.innerHTML=[['All',''],...cats.map(c=>[c,c])].map(([l,f])=>`<button type="button" data-f="${esc(f)}">${esc(l)}</button>`).join('');bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.f)})}
+ apply('')}
+/* [Selected work]: every piece whose world does not have its own year-by-year section */
+{const tl=new Set(WORLDS.filter(w=>w.timeline).slice(0,1).map(w=>w.id)),items=WORK.map((g,i)=>[g,i]).filter(([g])=>!tl.has(g.w));
+ if(!items.length)$('galSec').remove();else{$('mGallery').innerHTML=items.map(([g,i])=>tileHtml(g,i,(g,w)=>w.cat||w.name)).join('');makeFilter($('mGallery'),$('mGalF'),true)}}
+/* a world with timeline:true gets its own section: pieces grouped by year in the world's order, filtered by type */
+{const w=WORLDS.find(v=>v.timeline),items=w?WORK.map((g,i)=>[g,i]).filter(([g])=>g.w===w.id).sort(([a],[b])=>sortFor(w)(a,b)):[];
+ if(!items.length)$('aiSec').remove();else{$('mAi').textContent=`[${w.name}, ${w.year}]`;
+  const vs=(w.compare&&w.compare.items||[]).map(c=>[c,WORK.findIndex(g=>g.w===w.id&&g.title===c.title)]).filter(([,i])=>i>=0);
+  if(vs.length===2)$('mVs').innerHTML=`<div class="vsTxt"><p class="serif">${esc(w.compare.head)}</p><p>${esc(w.compare.text)}</p></div><div class="vsRow">${vs.map(([c,i])=>{const g=WORK[i],img=c.img||g.img;
+   return `<button class="tile${img?'':' type'}" data-work="${i}" style="--c:${w.color}" aria-label="Play ${esc(g.title)}, ${esc(c.label)}">${img?`<img src="${img}" alt="" loading="lazy">`:''}<span class="vsTag">${esc(c.label)}</span><i class="play" aria-hidden="true"></i><span class="cap"><span class="serif">${esc(g.title)}</span><span>${esc(c.note)}</span></span></button>`}).join('')}</div>`;else $('mVs').remove();
+  const years=[...new Set(items.map(([g])=>yearOf(g)||'Undated'))];
+  $('mAiList').innerHTML=years.map(y=>`<div class="aiy" data-group><div class="serif aiyr">${esc(y)}</div><div class="gal">${items.filter(([g])=>(yearOf(g)||'Undated')===y).map(([g,i])=>tileHtml(g,i,g=>g.type||'Other')).join('')}</div></div>`).join('');
+  makeFilter($('mAiList'),$('mAiF'),false)}}
 $('mYear').textContent='© '+new Date().getFullYear();
 $('socials').innerHTML=SOCIAL.filter(([,k])=>LINKS[k]).map(([n,k])=>`<a href="${LINKS[k]}" target="_blank" rel="noopener">${n}</a>`).join('');
 $('cSub').textContent=LINKS.email?'Pick one. It opens an email to Waji with the topic filled in.':'Pick one. It opens LinkedIn, where you can send a message.';
@@ -832,7 +875,8 @@ function drawPanel(c,p,w,i,img){const x=c.getContext('2d'),inv=i%2===0,bg=inv?w.
  else if(p.t==='work'){if(img)x.drawImage(img,...(()=>{const s=Math.max(1152/img.naturalWidth,720/img.naturalHeight),w2=1152/s,h2=720/s;return [(img.naturalWidth-w2)/2,(img.naturalHeight-h2)/2,w2,h2,0,0,1152,720]})());else{x.fillStyle='#15131a';x.fillRect(0,0,1152,720)}
    const g=x.createLinearGradient(0,380,0,720);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.85)');x.fillStyle=g;x.fillRect(0,380,1152,340);
    x.fillStyle=CREAM;x.font='76px "Fraunces"';x.fillText(p.title,60,600);x.font='600 26px "Hanken Grotesk"';x.globalAlpha=.8;x.fillText([p.client,p.year,p.role].filter(Boolean).join('  /  ').toUpperCase(),64,656);x.globalAlpha=1;
-   x.fillStyle=w.color;x.fillRect(64,520,64,6)}
+   x.fillStyle=w.color;x.fillRect(64,520,64,6);
+   if(p.video){x.beginPath();x.arc(1040,112,62,0,7);x.fill();x.fillStyle=w.ink;x.beginPath();x.moveTo(1022,78);x.lineTo(1080,112);x.lineTo(1022,146);x.fill()}}
  else if(p.t==='next'){x.fillStyle='#15131a';x.fillRect(0,0,1152,720);x.fillStyle=CREAM;x.globalAlpha=.6;x.font='600 28px "Hanken Grotesk"';x.fillText('[NEXT]',66,84);x.globalAlpha=1;x.fillStyle=p.w.color;const px=fit(x,[p.w.name],'"Fraunces"',1010,300);x.fillText(p.w.name,60,440+px*.1);x.fillStyle=CREAM;x.font='600 28px "Hanken Grotesk"';x.fillText(p.w.sub.toUpperCase(),66,590)}
  grain(x,1152,720,.26)}
 function drawClip(c,p,i){const x=c.getContext('2d');x.fillStyle='#f3ecdd';x.fillRect(0,0,768,480);x.fillStyle=WORLDS[i%N].color;x.fillRect(0,0,768,16);
@@ -937,7 +981,7 @@ function pick(e,list){v2.set(e.clientX/W*2-1,-(e.clientY/H*2-1));ray.setFromCame
 function click(e){
  if(mode==='home'){if(sp>.25)return;const o=pick(e,posters.map(p=>p.front));if(!o)return;const d=wrapD(o.userData.i-idx());if(d===0)go(WORLDS[o.userData.i].id);else{target=Math.round(target)+d;runSync()}}
  else if(mode==='detail'){const o=pick(e,panels.map(p=>p.m));if(!o)return;const p=o.userData.p,i=panels.findIndex(q=>q.m===o);
-  if(Math.abs(i-s)>.5){sTo=i;return}if(p.t==='video')play(null);else if(p.t==='audio')listen(p,world);else if(p.t==='work')showWork(p,world);else if(p.t==='next')go(p.w.id);else if(i<panels.length-1)sTo=i+1}
+  if(Math.abs(i-s)>.5){sTo=i;return}if(p.t==='video')play(null);else if(p.t==='audio')listen(p,world);else if(p.t==='work'){if(p.wi!=null)openWork(p.wi);else showWork(p,world)}else if(p.t==='next')go(p.w.id);else if(i<panels.length-1)sTo=i+1}
  else if(mode==='press'){const o=pick(e,clips.map(c=>c.m));if(o){const n=new THREE.Vector3(0,0,1).applyQuaternion(o.getWorldQuaternion(new THREE.Quaternion()));if(n.z>.2)window.open(o.userData.u,'_blank','noopener')}}}
 gl.addEventListener('pointerdown',e=>{drag={x:e.clientX,lx:e.clientX,t0:target,s0:sTo,moved:0};gl.setPointerCapture(e.pointerId);gl.classList.add('grabbing')});
 gl.addEventListener('pointermove',e=>{px=e.clientX/W*2-1;py=e.clientY/H*2-1;if(!drag)return;const dx=e.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(dx));
@@ -957,14 +1001,18 @@ const player=$('player'),frame=player.querySelector('iframe');
 function setKind(k){player.className=k;frame.style.height=""}
 function play(url,title,watch){if(!SITE.embeds){setKind('work');frame.src='about:blank';$('workImg').removeAttribute('src');$('mKind').textContent='Video';$('mTitle').textContent=title||'Zameer';$('mText').textContent='Opens on the video site in a new tab.';$('mCta').innerHTML=ctaHtml([['Watch the video',watch||LINKS.youtube]]);player.showModal();return}
  setKind('');frame.title=title||'Zameer, official video';frame.src=url||`https://www.youtube-nocookie.com/embed/${YT}?autoplay=1&rel=0`;player.showModal()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-work]');if(!b)return;const g=WORK[+b.dataset.work],w=WORLDS.find(v=>v.id===g.w)||WORLDS[0];
- if(g.kind==='video')play(g.embed,g.title,g.watch);else if(g.kind==='audio')listen(g,w);else showWork({img:g.img,title:g.title,client:g.type,year:g.year,role:g.role,text:g.text,href:g.href},w)});
+/* one way to open a WORK piece, from a tile or a detail panel. A video with no embed (host blocks players) opens a card that links out. */
+function openWork(i){const g=WORK[i];if(!g)return;const w=WORLDS.find(v=>v.id===g.w)||WORLDS[0];
+ if(g.kind==='video'&&g.embed)play(g.embed,g.title,g.watch);
+ else if(g.kind==='video')showWork({img:g.img,title:g.title,client:g.type,year:yearOf(g),role:g.role,text:g.note||g.text||'Opens on the video site in a new tab.',href:g.watch,cta:'Watch the video'},w);
+ else if(g.kind==='audio')listen(g,w);else showWork({img:g.img,title:g.title,client:g.type,year:g.year,role:g.role,text:g.text,href:g.href},w)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-work]');if(b)openWork(+b.dataset.work)});
 function listen(p,w){if(!SITE.embeds){setKind('work');frame.src='about:blank';$('workImg').removeAttribute('src');$('mKind').textContent=w.name+' / Music';$('mTitle').textContent=p.title;$('mText').textContent='Opens on Spotify in a new tab.';$('mCta').innerHTML=ctaHtml([['Listen on Spotify','https://open.spotify.com/'+p.spotify]]);player.showModal();return}
  setKind('audio');$('mKind').textContent=w.name+' / Music';$('mTitle').textContent=p.title;$('mText').textContent='';$('mCta').innerHTML='';
  frame.title=p.title+' on Spotify';frame.style.height=p.spotify.startsWith("track")?"152px":"352px";frame.src=`https://open.spotify.com/embed/${p.spotify}?theme=0`;player.showModal()}
-function showWork(p,w){setKind('work');frame.src='about:blank';const im=$('workImg');im.src=p.img;im.alt=p.title;
+function showWork(p,w){setKind('work');frame.src='about:blank';const im=$('workImg');if(p.img){im.src=p.img;im.alt=p.title}else{im.removeAttribute('src');im.alt=''}
  $('mKind').textContent=[p.client,p.year,p.role].filter(Boolean).join(' / ');$('mTitle').textContent=p.title;$('mText').textContent=p.text||'';
- $('mCta').innerHTML=ctaHtml(p.href?[['See the project',p.href]]:[]);player.showModal()}
+ $('mCta').innerHTML=ctaHtml(p.href?[[p.cta||'See the project',p.href]]:[]);player.showModal()}
 player.addEventListener('close',()=>{frame.src='about:blank'});$('closePlayer').onclick=()=>player.close();
 player.addEventListener('click',e=>{if(e.target===player)player.close()});
 
