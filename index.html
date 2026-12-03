@@ -605,15 +605,15 @@ const WORLDS=[
   bill:'Directed by Waji Hussain    Generative AI film-maker since 2023    Short films    Music videos',
   meta:[['Role','Director, GenAI creator'],['Since','2023']],
   head:'Creative AI, 2023 to now.',
-  body:'Short films and music videos made with generative AI, oldest first. The early work shows the artifacts of immature tools; the new work is clean.',
+  body:'Short films and music videos made with generative AI, newest first. The early work shows the artifacts of immature tools; the new work is clean.',
   emptyBody:'AI films and music videos are added here as they come in.',
   cta:[['Ask for the reel','#press']],
-  /* fromWork: panels come from WORK (w:'film'), oldest first. timeline: shown in its own year-by-year section, not in [Selected work] */
-  fromWork:true,timeline:true,
-  /* then and now: two pieces (by title in WORK) shown side by side at the top of the section */
-  compare:{head:'Then and now.',text:'In early 2024 AI video was immature, with artifacts in almost every shot. Today the same kind of work comes out clean. Play both and see the difference.',
-   items:[{title:'Mars: The Red Planet',label:'Then, 2024',note:'Early tools. Visible artifacts.',img:'https://i.ytimg.com/vi/nFT1gDpYqOo/maxres1.jpg'},
-          {title:'Tere Ishq Mai Vaari',label:'Now, 2026',note:'Today’s tools. Clean, film-like shots.'}]},
+  /* fromWork: panels come from WORK (w:'film'); order 'newest' puts the latest first. timeline: shown in its own year-by-year section, not in [Selected work] */
+  fromWork:true,timeline:true,order:'newest',
+  /* now and then: two pieces (by title in WORK) shown side by side at the top of the section */
+  compare:{head:'Now and then.',text:'In early 2024 AI video was immature, with artifacts in almost every shot. Today the same kind of work comes out clean. Play both and see the difference.',
+   items:[{title:'Tere Ishq Mai Vaari',label:'Now, 2026',note:'Today’s tools. Clean, film-like shots.'},
+          {title:'Mars: The Red Planet',label:'Then, 2024',note:'Early tools. Visible artifacts.',img:'https://i.ytimg.com/vi/nFT1gDpYqOo/maxres1.jpg'}]},
   panels:[]},
  {id:'honours',name:'Honours',title:['Honours'],sub:'Global Change Award',year:'2022',color:'#ffc400',c2:'#0d0b10',ink:INK,motif:'burst',
   line:'H&M Foundation Global Change Award, 2022.',disc:'Awards / Programmes',
@@ -679,7 +679,9 @@ const ctaHtml=list=>list.map(([l,k])=>[l,href(k)]).filter(([,h])=>h).map(([l,h],
 const ready=p=>p.t!=='audio'||!!p.spotify;
 /* a world with fromWork takes its panels from WORK, so one list feeds the page and the tiles */
 const byDate=(a,b)=>(a.date||'').localeCompare(b.date||'');
-for(const w of WORLDS)if(w.fromWork){const ps=WORK.filter(g=>g.w===w.id).sort(byDate).map(g=>({t:'work',wi:WORK.indexOf(g),video:g.kind==='video',img:g.img,title:g.title,client:g.type,year:(g.year||(g.date||'').slice(0,4)),role:g.role,text:g.note||g.text,href:g.href,watch:g.watch}));
+/* a world's order: 'newest' = latest piece first; anything else = oldest first */
+const sortFor=w=>w.order==='newest'?(a,b)=>byDate(b,a):byDate;
+for(const w of WORLDS)if(w.fromWork){const ps=WORK.filter(g=>g.w===w.id).sort(sortFor(w)).map(g=>({t:'work',wi:WORK.indexOf(g),video:g.kind==='video',img:g.img,title:g.title,client:g.type,year:(g.year||(g.date||'').slice(0,4)),role:g.role,text:g.note||g.text,href:g.href,watch:g.watch}));
  w.panels=ps.length?ps:[{t:'fact',big:w.name,small:w.emptyBody}];if(!ps.length){w.body=w.emptyBody;w.head=w.emptyHead||w.head}}
 for(const w of WORLDS)w.panels=w.panels.filter(ready);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -768,8 +770,8 @@ function makeFilter(box,bar,lead){const tiles=()=>[...box.querySelectorAll('.til
 /* [Selected work]: every piece whose world does not have its own year-by-year section */
 {const tl=new Set(WORLDS.filter(w=>w.timeline).slice(0,1).map(w=>w.id)),items=WORK.map((g,i)=>[g,i]).filter(([g])=>!tl.has(g.w));
  if(!items.length)$('galSec').remove();else{$('mGallery').innerHTML=items.map(([g,i])=>tileHtml(g,i,(g,w)=>w.cat||w.name)).join('');makeFilter($('mGallery'),$('mGalF'),true)}}
-/* a world with timeline:true gets its own section: pieces grouped by year, oldest first, filtered by type */
-{const w=WORLDS.find(v=>v.timeline),items=w?WORK.map((g,i)=>[g,i]).filter(([g])=>g.w===w.id).sort(([a],[b])=>byDate(a,b)):[];
+/* a world with timeline:true gets its own section: pieces grouped by year in the world's order, filtered by type */
+{const w=WORLDS.find(v=>v.timeline),items=w?WORK.map((g,i)=>[g,i]).filter(([g])=>g.w===w.id).sort(([a],[b])=>sortFor(w)(a,b)):[];
  if(!items.length)$('aiSec').remove();else{$('mAi').textContent=`[${w.name}, ${w.year}]`;
   const vs=(w.compare&&w.compare.items||[]).map(c=>[c,WORK.findIndex(g=>g.w===w.id&&g.title===c.title)]).filter(([,i])=>i>=0);
   if(vs.length===2)$('mVs').innerHTML=`<div class="vsTxt"><p class="serif">${esc(w.compare.head)}</p><p>${esc(w.compare.text)}</p></div><div class="vsRow">${vs.map(([c,i])=>{const g=WORK[i],img=c.img||g.img;
